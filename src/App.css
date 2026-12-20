@@ -26,6 +26,7 @@
 .app-header img {
     width: auto;
     height: 40px;
+    border-radius: 0;
 }
 
 .app-nav {
@@ -206,6 +207,7 @@
     width: 100%;
     aspect-ratio: 3 / 2;
     object-fit: cover;
+    border-radius: 0;
 }
 
 .dish-card__body {
@@ -254,6 +256,7 @@
 .dish-card__order img {
     width: 20px;
     height: 20px;
+    border-radius: 0;
 }
 
 .dish-card__order:hover {
