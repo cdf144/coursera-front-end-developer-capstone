@@ -1,11 +1,12 @@
 #root {
+    --content-width: 1126px;
+    --page-padding: clamp(1.25rem, 4vw, 3rem);
+
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--content-width)) minmax(0, 1fr);
     grid-template-rows: auto 1fr auto;
-    width: min(1126px, 100%);
+    width: 100%;
     min-height: 100svh;
-    margin: 0 auto;
-    border-inline: 1px solid var(--border);
 }
 
 #root > * {
@@ -14,11 +15,12 @@
 
 /* Header and navigation share the top row */
 .app-header {
-    grid-column: 1;
+    grid-column: 2;
     grid-row: 1;
+    justify-self: start;
     display: flex;
     align-items: center;
-    padding: 1rem clamp(1.25rem, 4vw, 2.5rem);
+    padding: 1rem var(--page-padding);
 }
 
 .app-header img {
@@ -29,10 +31,11 @@
 .app-nav {
     grid-column: 2;
     grid-row: 1;
+    justify-self: end;
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    padding: 1rem clamp(1.25rem, 4vw, 2.5rem) 1rem 0;
+    padding: 1rem var(--page-padding);
 }
 
 .app-nav ul {
