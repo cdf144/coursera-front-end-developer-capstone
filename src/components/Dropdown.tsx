@@ -9,9 +9,10 @@ type DropdownProps = {
     onChange: (value: string) => void;
     placeholder?: string;
     icon?: ReactNode;
+    required?: boolean;
 };
 
-function Dropdown({ id, value, options, onChange, placeholder = "Select", icon }: DropdownProps) {
+function Dropdown({ id, value, options, onChange, placeholder = "Select", icon, required = false }: DropdownProps) {
     const [open, setOpen] = useState(false);
     const rootRef = useRef<HTMLDivElement>(null);
 
@@ -49,6 +50,7 @@ function Dropdown({ id, value, options, onChange, placeholder = "Select", icon }
                 className={`dropdown__trigger${value ? " dropdown__trigger--selected" : ""}`}
                 aria-haspopup="listbox"
                 aria-expanded={open}
+                aria-required={required || undefined}
                 aria-controls={open ? `${id}-menu` : undefined}
                 onClick={() => setOpen((isOpen) => !isOpen)}
             >

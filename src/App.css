@@ -249,8 +249,13 @@
     cursor: pointer;
 }
 
-.booking-form__submit:hover {
+.booking-form__submit:hover:not(:disabled) {
     filter: brightness(0.95);
+}
+
+.booking-form__submit:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
 }
 
 .booking-form__submit:focus-visible {
