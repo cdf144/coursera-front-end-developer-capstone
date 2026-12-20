@@ -1,7 +1,7 @@
 import marioAdrianA from "../assets/icons_assets/Mario and Adrian A.jpg";
 import marioAdrianB from "../assets/icons_assets/Mario and Adrian b.jpg";
 
-function About() {
+function Chicago() {
     return (
         <section className="about" aria-labelledby="about-title">
             <div className="container grid grid--2 about__inner">
@@ -36,4 +36,4 @@ function About() {
     );
 }
 
-export default About;
+export default Chicago;

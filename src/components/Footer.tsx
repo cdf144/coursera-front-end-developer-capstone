@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import logo from "../assets/icons_assets/Logo.svg";
 import { navLinks } from "../lib/navLinks";
 
@@ -16,7 +17,7 @@ function Footer() {
                     <ul>
                         {navLinks.map(({ label, href }) => (
                             <li key={href}>
-                                <a href={href}>{label}</a>
+                                <Link to={href}>{label}</Link>
                             </li>
                         ))}
                     </ul>

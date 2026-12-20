@@ -25,7 +25,7 @@ const testimonials = [
     },
 ];
 
-function Testimonials() {
+function CustomersSay() {
     return (
         <section className="testimonials" aria-labelledby="testimonials-title">
             <div className="container">
@@ -53,4 +53,4 @@ function Testimonials() {
     );
 }
 
-export default Testimonials;
+export default CustomersSay;
