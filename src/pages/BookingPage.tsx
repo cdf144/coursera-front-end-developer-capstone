@@ -12,7 +12,7 @@ function BookingPage({ availableTimes, dispatch }: BookingPageProps) {
         <section className="page booking-page" aria-labelledby="booking-title">
             <div className="container">
                 <h1 id="booking-title">Reserve a Table</h1>
-                <p>Book your table at Little Lemon.</p>
+                <p id="booking-description">Book your table at Little Lemon.</p>
                 <BookingForm availableTimes={availableTimes} dispatch={dispatch} />
             </div>
         </section>

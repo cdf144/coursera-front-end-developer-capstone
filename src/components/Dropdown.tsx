@@ -49,6 +49,7 @@ function Dropdown({ id, value, options, onChange, placeholder = "Select", icon }
                 className={`dropdown__trigger${value ? " dropdown__trigger--selected" : ""}`}
                 aria-haspopup="listbox"
                 aria-expanded={open}
+                aria-controls={open ? `${id}-menu` : undefined}
                 onClick={() => setOpen((isOpen) => !isOpen)}
             >
                 <span className="dropdown__value">
@@ -59,7 +60,7 @@ function Dropdown({ id, value, options, onChange, placeholder = "Select", icon }
             </button>
 
             {open && (
-                <ul className="dropdown__menu" role="listbox" aria-labelledby={id}>
+                <ul id={`${id}-menu`} className="dropdown__menu" role="listbox" aria-labelledby={id}>
                     {options.map((option) => (
                         <li key={option} role="none">
                             <button

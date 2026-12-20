@@ -26,7 +26,12 @@ function BookingForm({ availableTimes, dispatch }: BookingFormProps) {
     }
 
     return (
-        <form className="booking-form" onSubmit={handleSubmit}>
+        <form
+            className="booking-form"
+            onSubmit={handleSubmit}
+            aria-labelledby="booking-title"
+            aria-describedby="booking-description"
+        >
             <div className="booking-form__field">
                 <label htmlFor="res-date">Choose date</label>
                 <input type="date" id="res-date" value={date} onChange={handleDateChange} />
@@ -69,7 +74,9 @@ function BookingForm({ availableTimes, dispatch }: BookingFormProps) {
                 />
             </div>
 
-            <input className="booking-form__submit" type="submit" value="Make Your reservation" />
+            <button className="booking-form__submit" type="submit">
+                Make Your reservation
+            </button>
         </form>
     );
 }

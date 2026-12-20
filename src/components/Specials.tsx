@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import greekSaladImg from "../assets/icons_assets/greek salad.jpg";
 import bruchettaImg from "../assets/icons_assets/bruchetta.svg";
 import lemonDessertImg from "../assets/icons_assets/lemon dessert.jpg";
@@ -34,27 +35,27 @@ function Specials() {
     return (
         <section className="specials" aria-labelledby="specials-title">
             <div className="container">
-                <div className="specials__header">
+                <header className="specials__header">
                     <h2 id="specials-title">This weeks' specials!</h2>
-                    <a className="specials__menu-link" href="/menu">
+                    <Link className="specials__menu-link" to="/menu">
                         Online Menu
-                    </a>
-                </div>
+                    </Link>
+                </header>
 
                 <div className="grid specials__grid">
                     {specials.map(({ name, price, image, alt, description }) => (
                         <article className="dish-card" key={name}>
                             <img className="dish-card__image" src={image} alt={alt} width="600" height="400" />
                             <div className="dish-card__body">
-                                <div className="dish-card__heading">
+                                <header className="dish-card__heading">
                                     <h3>{name}</h3>
                                     <p className="dish-card__price">{price}</p>
-                                </div>
+                                </header>
                                 <p className="dish-card__description">{description}</p>
-                                <a className="dish-card__order" href="/order-online">
+                                <Link className="dish-card__order" to="/order-online">
                                     Order a delivery
                                     <img src={basketIcon} alt="" width="20" height="20" />
-                                </a>
+                                </Link>
                             </div>
                         </article>
                     ))}

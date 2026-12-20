@@ -33,7 +33,11 @@ function CustomersSay() {
                 <div className="grid testimonials__grid">
                     {testimonials.map(({ name, initials, rating, quote }) => (
                         <figure className="testimonial-card" key={name}>
-                            <p className="testimonial-card__rating" aria-label={`Rated ${rating} out of 5 stars`}>
+                            <p
+                                className="testimonial-card__rating"
+                                role="img"
+                                aria-label={`Rated ${rating} out of 5 stars`}
+                            >
                                 {"★".repeat(rating)}
                             </p>
                             <figcaption className="testimonial-card__author">

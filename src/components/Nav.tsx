@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { navLinks } from "../lib/navLinks";
 
 function Nav() {
@@ -7,7 +7,7 @@ function Nav() {
             <ul>
                 {navLinks.map(({ label, href }) => (
                     <li key={href}>
-                        <Link to={href}>{label}</Link>
+                        <NavLink to={href}>{label}</NavLink>
                     </li>
                 ))}
             </ul>

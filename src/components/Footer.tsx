@@ -8,9 +8,9 @@ function Footer() {
     return (
         <footer className="app-footer">
             <div className="container grid footer__grid">
-                <div className="footer__brand">
+                <Link className="footer__brand" to="/">
                     <img src={logo} alt="Little Lemon" width={148} height={40} />
-                </div>
+                </Link>
 
                 <nav className="footer__col" aria-label="Footer navigation">
                     <h2>Doormat Navigation</h2>
