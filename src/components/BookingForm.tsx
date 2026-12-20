@@ -1,0 +1,77 @@
+import { useState } from "react";
+import type { ChangeEvent, Dispatch, SubmitEvent } from "react";
+import { Clock, PartyPopper } from "lucide-react";
+import Dropdown from "./Dropdown";
+import type { BookingTimesAction } from "../lib/bookingTimes";
+
+type BookingFormProps = {
+    availableTimes: string[];
+    dispatch: Dispatch<BookingTimesAction>;
+};
+
+function BookingForm({ availableTimes, dispatch }: BookingFormProps) {
+    const [date, setDate] = useState("");
+    const [time, setTime] = useState("");
+    const [guests, setGuests] = useState<number | "">(1);
+    const [occasion, setOccasion] = useState("");
+
+    function handleDateChange(event: ChangeEvent<HTMLInputElement>) {
+        const selectedDate = event.target.value;
+        setDate(selectedDate);
+        dispatch({ type: "UPDATE_TIMES", date: selectedDate });
+    }
+
+    function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+        event.preventDefault();
+    }
+
+    return (
+        <form className="booking-form" onSubmit={handleSubmit}>
+            <div className="booking-form__field">
+                <label htmlFor="res-date">Choose date</label>
+                <input type="date" id="res-date" value={date} onChange={handleDateChange} />
+            </div>
+
+            <div className="booking-form__field">
+                <label htmlFor="res-time">Choose time</label>
+                <Dropdown
+                    id="res-time"
+                    value={time}
+                    options={availableTimes}
+                    onChange={setTime}
+                    placeholder="Choose time"
+                    icon={<Clock size={18} aria-hidden="true" />}
+                />
+            </div>
+
+            <div className="booking-form__field">
+                <label htmlFor="guests">Number of guests</label>
+                <input
+                    type="number"
+                    id="guests"
+                    placeholder="1"
+                    min="1"
+                    max="10"
+                    value={guests}
+                    onChange={(event) => setGuests(event.target.value === "" ? "" : Number(event.target.value))}
+                />
+            </div>
+
+            <div className="booking-form__field">
+                <label htmlFor="occasion">Occasion</label>
+                <Dropdown
+                    id="occasion"
+                    value={occasion}
+                    options={["Birthday", "Engagement", "Anniversary"]}
+                    onChange={setOccasion}
+                    placeholder="Occasion"
+                    icon={<PartyPopper size={18} aria-hidden="true" />}
+                />
+            </div>
+
+            <input className="booking-form__submit" type="submit" value="Make Your reservation" />
+        </form>
+    );
+}
+
+export default BookingForm;
