@@ -18,6 +18,8 @@
     </head>
     <body>
         <div id="root"></div>
+        <!-- mfw https://raw.githubusercontent.com/courseraap/capstone/main/api.js responds with MIME type "text/plain" and "X-Content-Type-Options: nosniff" so browser blocks as a script -->
+        <script src="https://cdn.jsdelivr.net/gh/courseraap/capstone@main/api.js"></script>
         <script type="module" src="/src/main.tsx"></script>
     </body>
 </html>

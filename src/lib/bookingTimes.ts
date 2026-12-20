@@ -1,14 +1,22 @@
+import { getBookedTimes, toDateKey } from "./bookings";
+
 export type BookingTimesAction = {
     type: "UPDATE_TIMES";
     date: string;
 };
 
-const initialTimes = ["17:00", "18:00", "19:00", "20:00", "21:00", "22:00"];
-
 export function initializeTimes(): string[] {
-    return [...initialTimes];
+    const today = new Date();
+    const bookedTimes = getBookedTimes(toDateKey(today));
+
+    return fetchAPI(today).filter((time) => !bookedTimes.includes(time));
 }
 
-export function updateTimes(state: string[], _action: BookingTimesAction): string[] {
-    return state;
+export function updateTimes(state: string[], action: BookingTimesAction): string[] {
+    if (!action.date) {
+        return state;
+    }
+
+    const bookedTimes = getBookedTimes(action.date);
+    return fetchAPI(new Date(`${action.date}T00:00:00`)).filter((time) => !bookedTimes.includes(time));
 }

@@ -7,9 +7,10 @@ import type { BookingTimesAction } from "../lib/bookingTimes";
 type BookingFormProps = {
     availableTimes: string[];
     dispatch: Dispatch<BookingTimesAction>;
+    submitForm: (formData: FormData) => void;
 };
 
-function BookingForm({ availableTimes, dispatch }: BookingFormProps) {
+function BookingForm({ availableTimes, dispatch, submitForm }: BookingFormProps) {
     const [date, setDate] = useState("");
     const [time, setTime] = useState("");
     const [guests, setGuests] = useState<number | "">(1);
@@ -18,11 +19,14 @@ function BookingForm({ availableTimes, dispatch }: BookingFormProps) {
     function handleDateChange(event: ChangeEvent<HTMLInputElement>) {
         const selectedDate = event.target.value;
         setDate(selectedDate);
+        setTime("");
         dispatch({ type: "UPDATE_TIMES", date: selectedDate });
     }
 
     function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
+        const formData = new FormData(event.currentTarget);
+        submitForm(formData);
     }
 
     return (
@@ -34,7 +38,7 @@ function BookingForm({ availableTimes, dispatch }: BookingFormProps) {
         >
             <div className="booking-form__field">
                 <label htmlFor="res-date">Choose date</label>
-                <input type="date" id="res-date" value={date} onChange={handleDateChange} />
+                <input type="date" id="res-date" name="date" value={date} onChange={handleDateChange} />
             </div>
 
             <div className="booking-form__field">
@@ -47,6 +51,7 @@ function BookingForm({ availableTimes, dispatch }: BookingFormProps) {
                     placeholder="Choose time"
                     icon={<Clock size={18} aria-hidden="true" />}
                 />
+                <input type="hidden" name="time" value={time} />
             </div>
 
             <div className="booking-form__field">
@@ -54,6 +59,7 @@ function BookingForm({ availableTimes, dispatch }: BookingFormProps) {
                 <input
                     type="number"
                     id="guests"
+                    name="guests"
                     placeholder="1"
                     min="1"
                     max="10"
@@ -72,6 +78,7 @@ function BookingForm({ availableTimes, dispatch }: BookingFormProps) {
                     placeholder="Occasion"
                     icon={<PartyPopper size={18} aria-hidden="true" />}
                 />
+                <input type="hidden" name="occasion" value={occasion} />
             </div>
 
             <button className="booking-form__submit" type="submit">

@@ -33,3 +33,15 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Booking API
+
+The Little Lemon booking API (`fetchAPI` and `submitAPI`) is loaded in `index.html` from the jsDelivr mirror of the course-provided file:
+
+```html
+<script src="https://cdn.jsdelivr.net/gh/courseraap/capstone@main/api.js"></script>
+```
+
+Source file: <https://raw.githubusercontent.com/courseraap/capstone/main/api.js>
+
+jsDelivr is used instead of `raw.githubusercontent.com` because the latter serves the file as `text/plain`, which browsers block when loaded as a script (`X-Content-Type-Options: nosniff`).
