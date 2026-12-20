@@ -39,5 +39,8 @@ export default defineConfig({
         // Remove this `apply` property to enable devtools for build as well
         apply: "serve",
     },
+    test: {
+        environment: "happy-dom",
+    },
     plugins: lazyPlugins(() => [react(), babel({ presets: [reactCompilerPreset()] })]),
 });
