@@ -17,9 +17,9 @@ function Main() {
     const [availableTimes, dispatch] = useReducer(updateTimes, initializeTimes());
     const navigate = useNavigate();
 
-    function submitForm(formData: FormData) {
+    function submitForm(formData: FormData): boolean {
         if (!submitAPI(formData)) {
-            return;
+            return false;
         }
 
         const date = getFormField(formData, "date");
@@ -33,6 +33,7 @@ function Main() {
         }
 
         void navigate("/confirmed");
+        return true;
     }
 
     return (

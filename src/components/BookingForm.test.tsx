@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vite-plus/test";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import BookingForm from "./BookingForm";
 import { toDateKey } from "../lib/bookings";
 
-function renderBookingForm() {
-    return render(<BookingForm availableTimes={["17:00", "18:00"]} dispatch={vi.fn()} submitForm={vi.fn()} />);
+function renderBookingForm(submitForm = vi.fn(() => true)) {
+    return render(<BookingForm availableTimes={["17:00", "18:00"]} dispatch={vi.fn()} submitForm={submitForm} />);
 }
 
 describe("BookingForm", () => {
@@ -54,7 +54,7 @@ describe("BookingForm", () => {
         expect(guestsInput.getAttribute("step")).toBe("1");
     });
 
-    it("marks the custom dropdowns as required and disables submit until valid", () => {
+    it("marks the custom dropdowns as required and keeps submit enabled", () => {
         renderBookingForm();
 
         const timeTrigger = screen.getByRole("button", { name: "Choose time" });
@@ -65,6 +65,30 @@ describe("BookingForm", () => {
         expect(occasionTrigger.getAttribute("aria-required")).toBe("true");
 
         const submitButton = screen.getByRole("button", { name: "Make Your reservation" });
-        expect(submitButton).toHaveProperty("disabled", true);
+        expect(submitButton).toHaveProperty("disabled", false);
+    });
+
+    it("shows field errors only after an invalid submit attempt, and Cancel clears them", () => {
+        const submitForm = vi.fn(() => true);
+        renderBookingForm(submitForm);
+
+        expect(screen.queryByText("Choose a date.")).toBeNull();
+        expect(screen.queryByText("Choose an available time.")).toBeNull();
+        expect(screen.queryByText("Choose an occasion.")).toBeNull();
+
+        fireEvent.submit(document.querySelector("form")!);
+
+        expect(submitForm).not.toHaveBeenCalled();
+        expect(screen.getByText("Choose a date.")).toBeTruthy();
+        expect(screen.getByText("Choose an available time.")).toBeTruthy();
+        expect(screen.getByText("Choose an occasion.")).toBeTruthy();
+        expect(screen.getByText("Please fix the highlighted fields and try again.")).toBeTruthy();
+        expect(screen.getByLabelText("Choose date").getAttribute("aria-invalid")).toBe("true");
+        expect(screen.getByRole("button", { name: "Choose time" }).getAttribute("aria-invalid")).toBe("true");
+
+        fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+
+        expect(screen.queryByText("Choose a date.")).toBeNull();
+        expect(screen.queryByText("Please fix the highlighted fields and try again.")).toBeNull();
     });
 });
