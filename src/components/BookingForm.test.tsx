@@ -15,15 +15,25 @@ describe("BookingForm", () => {
     it("renders the static form labels and submit button", () => {
         renderBookingForm();
 
-        for (const label of ["Choose date", "Choose time", "Number of guests", "Occasion"]) {
+        const labelControlPairs = [
+            ["Choose date", "res-date"],
+            ["Choose time", "res-time"],
+            ["Number of guests", "guests"],
+            ["Occasion", "occasion"],
+        ];
+
+        for (const [label, controlId] of labelControlPairs) {
             const labelElement = screen.getByText(label, { selector: "label" });
             expect(labelElement).toBeInstanceOf(HTMLLabelElement);
             expect(labelElement.isConnected).toBe(true);
+            expect(labelElement.getAttribute("for")).toBe(controlId);
+            expect(document.getElementById(controlId)).not.toBeNull();
         }
 
         const submitButton = screen.getByRole("button", { name: "Make Your reservation" });
         expect(submitButton).toBeInstanceOf(HTMLButtonElement);
         expect(submitButton.getAttribute("type")).toBe("submit");
+        expect(submitButton.getAttribute("aria-label")).toBe("On Click");
     });
 
     it("applies HTML5 validation attributes to the native inputs", () => {

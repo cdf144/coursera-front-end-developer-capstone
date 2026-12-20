@@ -105,8 +105,14 @@ function BookingForm({ availableTimes, dispatch, submitForm }: BookingFormProps)
                 <input type="hidden" name="occasion" value={occasion} />
             </div>
 
-            <button className="booking-form__submit" type="submit" disabled={!isFormValid}>
-                Make Your reservation
+            <button
+                className="booking-form__submit"
+                type="submit"
+                disabled={!isFormValid}
+                aria-label="On Click"
+                aria-labelledby="booking-submit-label"
+            >
+                <span id="booking-submit-label">Make Your reservation</span>
             </button>
         </form>
     );
