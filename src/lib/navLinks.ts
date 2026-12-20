@@ -5,4 +5,5 @@ export const navLinks = [
     { label: "Reservations", href: "/booking" },
     { label: "Order Online", href: "/order-online" },
     { label: "Login", href: "/login" },
+    { label: "Help", href: "/help" },
 ];

@@ -3,6 +3,7 @@ import { Route, Routes, useNavigate } from "react-router-dom";
 import HomePage from "../pages/HomePage";
 import BookingPage from "../pages/BookingPage";
 import ConfirmedBooking from "../pages/ConfirmedBooking";
+import HelpPage from "../pages/HelpPage";
 import PlaceholderPage from "../pages/PlaceholderPage";
 import { initializeTimes, updateTimes } from "../lib/bookingTimes";
 import { saveBooking } from "../lib/bookings";
@@ -47,6 +48,7 @@ function Main() {
                     }
                 />
                 <Route path="/confirmed" element={<ConfirmedBooking />} />
+                <Route path="/help" element={<HelpPage />} />
                 <Route path="/order-online" element={<PlaceholderPage title="Order Online" />} />
                 <Route path="/login" element={<PlaceholderPage title="Login" />} />
                 <Route path="*" element={<PlaceholderPage title="Page Not Found" />} />
