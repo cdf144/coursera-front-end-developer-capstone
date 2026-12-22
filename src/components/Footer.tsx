@@ -13,7 +13,7 @@ function Footer() {
                 </Link>
 
                 <nav className="footer__col" aria-label="Footer navigation">
-                    <h2>Doormat Navigation</h2>
+                    <h2>Navigation</h2>
                     <ul>
                         {navLinks.map(({ label, href }) => (
                             <li key={href}>

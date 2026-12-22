@@ -746,13 +746,13 @@
     line-height: 1.5;
 }
 
-.app-footer a {
+.app-footer ul a {
     color: var(--light-grey);
     text-decoration: none;
     border-bottom: 1px solid rgba(237, 239, 238, 0.35);
 }
 
-.app-footer a:hover {
+.app-footer ul a:hover {
     color: var(--yellow);
     border-bottom-color: var(--yellow);
 }
