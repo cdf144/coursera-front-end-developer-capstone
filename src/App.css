@@ -84,6 +84,29 @@
     border-radius: 2px;
 }
 
+.app-nav__toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--green);
+    cursor: pointer;
+}
+
+.app-nav__toggle:hover {
+    border-color: var(--green);
+}
+
+.app-nav__toggle:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
+}
+
 .app-main {
     grid-column: 1 / -1;
     grid-row: 2;
@@ -795,8 +818,50 @@
         padding-block: 0.75rem;
     }
 
+    .app-nav__toggle {
+        display: inline-flex;
+    }
+
     .app-nav {
+        display: none;
+        flex-basis: 100%;
         justify-content: flex-start;
+    }
+
+    .app-nav--open {
+        display: flex;
+    }
+
+    .app-nav ul {
+        width: 100%;
+        padding: 0.35rem;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--white);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .app-nav--open ul {
+        display: flex;
+    }
+
+    .app-nav li + li {
+        border-top: 1px solid var(--border);
+    }
+
+    .app-nav a {
+        display: block;
+        padding: 0.7rem 0.75rem;
+        border-bottom: none;
+        border-radius: 8px;
+    }
+
+    .app-nav a:hover,
+    .app-nav a[aria-current="page"] {
+        background: rgba(244, 206, 20, 0.18);
     }
 
     .app-main {

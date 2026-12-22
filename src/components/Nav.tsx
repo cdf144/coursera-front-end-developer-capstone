@@ -1,13 +1,21 @@
 import { NavLink } from "react-router-dom";
 import { navLinks } from "../lib/navLinks";
 
-function Nav() {
+type NavProps = {
+    id: string;
+    open?: boolean;
+    onNavigate?: () => void;
+};
+
+function Nav({ id, open = false, onNavigate }: NavProps) {
     return (
-        <nav aria-label="Main navigation" className="app-nav">
+        <nav id={id} aria-label="Main navigation" className={`app-nav${open ? " app-nav--open" : ""}`}>
             <ul>
                 {navLinks.map(({ label, href }) => (
                     <li key={href}>
-                        <NavLink to={href}>{label}</NavLink>
+                        <NavLink to={href} onClick={onNavigate}>
+                            {label}
+                        </NavLink>
                     </li>
                 ))}
             </ul>
