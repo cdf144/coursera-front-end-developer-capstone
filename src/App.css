@@ -856,7 +856,7 @@
     }
 
     .app-nav li + li {
-        border-top: 1px solid var(--border);
+        margin-top: 0.35rem;
     }
 
     .app-nav a {
