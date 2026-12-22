@@ -813,9 +813,7 @@
     .hero__media img {
         aspect-ratio: 16 / 10;
     }
-}
 
-@media (max-width: 760px) {
     #root {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto 1fr auto;
