@@ -800,9 +800,18 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
+    .hero__description {
+        max-width: none;
+    }
+
     .hero__media {
-        justify-self: start;
+        justify-self: stretch;
+        max-width: none;
         margin-bottom: 0;
+    }
+
+    .hero__media img {
+        aspect-ratio: 16 / 10;
     }
 }
 
