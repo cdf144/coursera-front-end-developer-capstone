@@ -1,47 +1,44 @@
-# React + TypeScript + Vite
+# Little Lemon - Coursera Front-End Developer Capstone
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Tech Stack
 
-Currently, two official plugins are available:
+- **React 19** + **TypeScript** with **React Router** for client-side routing
+- **Vite Plus+** (`vp`) for dev server, build, linting, formatting, type checking, and tests
+- **Vitest** + **Testing Library** + `happy-dom` for unit and component tests
+- Plain CSS with custom properties, responsive layout, and accessible keyboard/focus states
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Project Structure
 
-## React Compiler
+- `src/pages`: route-level pages (home, booking, confirmed, help, placeholder pages)
+- `src/components`: reusable UI (`Header`, `Nav`, `Footer`, `CallToAction`, `Specials`, `BookingForm`, `Dropdown`, …)
+- `src/lib`: navigation links, booking helpers, form validation, and in-memory booking storage
+- `src/App.css`, `src/index.css`: layout, theme tokens, and responsive styles
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+## Quick Start
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+Requires **Node.js 24+** and **npm 11+**. The booking form also needs an internet connection because the course-provided `fetchAPI` / `submitAPI` script is loaded from a CDN in `index.html`.
 
-## Expanding the Oxlint configuration
+```bash
+# Install dependencies
+npm install
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-    "$schema": "./node_modules/oxlint/configuration_schema.json",
-    "plugins": ["react", "typescript", "oxc"],
-    "options": {
-        "typeAware": true
-    },
-    "rules": {
-        "react/rules-of-hooks": "error",
-        "react/only-export-components": ["warn", { "allowConstantExport": true }]
-    }
-}
+# Start the development server
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### Build and Preview
 
-## Booking API
-
-The Little Lemon booking API (`fetchAPI` and `submitAPI`) is loaded in `index.html` from the jsDelivr mirror of the course-provided file:
-
-```html
-<script src="https://cdn.jsdelivr.net/gh/courseraap/capstone@main/api.js"></script>
+```bash
+npm run build    # Type-check, then build for production into dist/
+npm run preview  # Serve the production build locally
 ```
 
-Source file: <https://raw.githubusercontent.com/courseraap/capstone/main/api.js>
+### Tests and Checks
 
-jsDelivr is used instead of `raw.githubusercontent.com` because the latter serves the file as `text/plain`, which browsers block when loaded as a script (`X-Content-Type-Options: nosniff`).
+```bash
+npx vp test      # Run the Vitest test suite
+npm run lint     # Lint with Vite+ / Oxlint
+npx vp check     # Format, lint, and type-check everything (use --fix to auto-fix)
+```
+
+If the global `vp` CLI is available, you can run `vp install`, `vp test`, `vp check`, `vp dev`, and `vp build` directly instead.
